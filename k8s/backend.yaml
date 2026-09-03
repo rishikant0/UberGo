@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ubargo-backend
+  labels:
+    app: ubargo-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ubargo-backend
+  template:
+    metadata:
+      labels:
+        app: ubargo-backend
+    spec:
+      containers:
+        - name: backend
+          image: REPLACE_WITH_ECR_BACKEND_IMAGE
+          ports:
+            - containerPort: 4000
+          envFrom:
+            - secretRef:
+                name: ubargo-backend-secret
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ubargo-backend
+spec:
+  selector:
+    app: ubargo-backend
+  ports:
+    - port: 4000
+      targetPort: 4000
+  type: LoadBalancer

@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ubargo-frontend
+  labels:
+    app: ubargo-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ubargo-frontend
+  template:
+    metadata:
+      labels:
+        app: ubargo-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: REPLACE_WITH_ECR_FRONTEND_IMAGE
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ubargo-frontend
+spec:
+  selector:
+    app: ubargo-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+  type: LoadBalancer
