@@ -5,7 +5,7 @@ metadata:
   labels:
     app: ubargo-frontend
 spec:
-  replicas: 2
+  replicas: 0
   selector:
     matchLabels:
       app: ubargo-frontend
