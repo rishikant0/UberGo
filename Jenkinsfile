@@ -62,6 +62,25 @@ pipeline {
                 }
             }
         }
+
+                stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+
+                    withSonarQubeEnv('SonarQube-UberGo') {
+                        sh """
+                            "${scannerHome}/bin/sonar-scanner" \
+                            -Dsonar.projectKey=UberGo \
+                            -Dsonar.projectName=UberGo \
+                            -Dsonar.sources=frontend,Backand \
+                            -Dsonar.exclusions='**/node_modules/**,**/dist/**,**/build/**,**/coverage/**' \
+                            -Dsonar.sourceEncoding=UTF-8
+                        """
+                    }
+                }
+            }
+        }
     }
 
     post {
