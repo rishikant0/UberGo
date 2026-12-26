@@ -1,8 +1,4 @@
-# ==========================================
-# UberGo EC2 Instances
-# ==========================================
-
-# Ubuntu 24.04 LTS AMI
+# Ubuntu 24.04 LTS AMI. Keep this data address stable for existing state.
 data "aws_ami" "ubuntu" {
   most_recent = true
   owners      = ["099720109477"]
@@ -23,52 +19,22 @@ data "aws_ami" "ubuntu" {
   }
 }
 
-# ==========================================
-# Jenkins EC2
-# ==========================================
-
-resource "aws_instance" "jenkins" {
+resource "aws_instance" "ubergo_ec2" {
   ami                         = data.aws_ami.ubuntu.id
-  instance_type               = "t3.micro"
-  subnet_id                   = aws_subnet.public[0].id
-  vpc_security_group_ids      = [aws_security_group.jenkins.id]
-  key_name                    = "ubargo-jenkins-key"
+  instance_type               = var.instance_type
+  subnet_id                   = aws_subnet.public_subnet.id
+  vpc_security_group_ids      = [aws_security_group.ubergo_sg.id]
+  key_name                    = var.key_name
   associate_public_ip_address = true
 
-  iam_instance_profile = aws_iam_instance_profile.jenkins.name
-
   root_block_device {
-    volume_size = 30
+    volume_size = 8
     volume_type = "gp3"
     encrypted   = true
   }
 
   tags = {
-    Name = "ubargo-jenkins"
-    Role = "jenkins"
-  }
-}
-
-# ==========================================
-# SonarQube EC2
-# ==========================================
-
-resource "aws_instance" "sonarqube" {
-  ami                         = data.aws_ami.ubuntu.id
-  instance_type               = "t3.micro"
-  subnet_id                   = aws_subnet.public[1].id
-  vpc_security_group_ids      = [aws_security_group.sonarqube.id]
-  key_name                    = "ubargo-jenkins-key"
-  associate_public_ip_address = true
-
-  root_block_device {
-    volume_size = 30
-    volume_type = "gp3"
-    encrypted   = true
-  }
-
-  tags = {
-    Name = "ubargo-sonarqube"
-    Role = "sonarqube"
+    Name    = "${var.project_name}-server"
+    Project = var.project_name
   }
 }

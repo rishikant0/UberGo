@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap, Polyline } from "react-leaflet";
 import L from "leaflet";
 import { Navigation, AlertCircle, RefreshCw, ZoomIn, ZoomOut } from "lucide-react";
@@ -78,7 +78,6 @@ function MapBoundsFitter({ pickup, destination, center }) {
 }
 
 const LiveMap = ({
-  isOnline = true,
   pickup = null,
   destination = null,
   onLocationUpdate = null,
@@ -86,16 +85,13 @@ const LiveMap = ({
   // Default fallback center (Ranchi)
   const [position, setPosition] = useState([23.3441, 85.3096]);
   const [locationStatus, setLocationStatus] = useState("loading");
-  const [errorMessage, setErrorMessage] = useState("");
   const mapRef = useRef(null);
 
-  const fetchLocation = () => {
+  const fetchLocation = useCallback(() => {
     setLocationStatus("loading");
-    setErrorMessage("");
 
     if (!navigator.geolocation) {
       setLocationStatus("unavailable");
-      setErrorMessage("Geolocation is not supported by your browser.");
       return;
     }
 
@@ -114,15 +110,15 @@ const LiveMap = ({
       (err) => {
         console.warn("Geolocation error:", err.message);
         setLocationStatus("denied");
-        setErrorMessage("Location permission denied. Using estimated location.");
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 }
     );
-  };
+  }, [onLocationUpdate]);
 
   useEffect(() => {
-    fetchLocation();
-  }, []);
+    const timeoutId = setTimeout(fetchLocation, 0);
+    return () => clearTimeout(timeoutId);
+  }, [fetchLocation]);
 
   const handleZoomIn = () => {
     if (mapRef.current) mapRef.current.zoomIn();

@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef, useContext } from "react";
 import axios from "axios";
 import { X, MessageSquare } from "lucide-react";
-import { SocketDataContext } from "../context/socketContext";
+import { SocketDataContext } from "../context/SocketDataContext.js";
 import ChatInput from "./ChatInput";
 
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_URL || "http://localhost:4000",
+  baseURL: import.meta.env.VITE_URL || "/api",
   timeout: 10000,
 });
 

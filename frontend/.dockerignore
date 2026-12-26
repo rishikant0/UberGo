@@ -5,3 +5,7 @@ dist
 .git
 .gitignore
 npm-debug.log
+npm-debug.log*
+coverage
+*.pem
+*.key

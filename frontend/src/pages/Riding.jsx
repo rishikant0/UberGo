@@ -9,8 +9,8 @@ import {
 } from "lucide-react";
 
 import LiveMap from "../components/LiveMap";
-import { SocketDataContext } from "../context/socketContext.jsx";
-import { UserDataContext } from "../context/usercontext.jsx";
+import { SocketDataContext } from "../context/SocketDataContext.js";
+import { UserDataContext } from "../context/UserDataContext.js";
 import { getVehicleDetails } from "../utils/vehicleUtils";
 import CallModal from "../components/CallModal";
 import RideChatModal from "../components/RideChatModal";

@@ -1,7 +1,6 @@
-import React, { createContext, useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { io } from "socket.io-client";
-
-export const SocketDataContext = createContext(null);
+import { SocketDataContext } from "./SocketDataContext.js";
 
 const SocketContextProvider = ({ children }) => {
   const [socket, setSocket] = useState(null);
@@ -10,8 +9,7 @@ const SocketContextProvider = ({ children }) => {
   useEffect(() => {
     const socketUrl =
       import.meta.env.VITE_SOCKET_URL ||
-      import.meta.env.VITE_URL ||
-      "http://localhost:4000";
+      window.location.origin;
 
     console.log("🔌 Connecting to socket:", socketUrl);
 

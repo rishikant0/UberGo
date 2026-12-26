@@ -1,13 +1,13 @@
 import axios from "axios";
 import React, { useEffect, useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import { UserDataContext } from "../context/usercontext";
+import { UserDataContext } from "../context/UserDataContext.js";
 
 const UserProtectWrapper = ({ children }) => {
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
 
-  const { user, setUser } = useContext(UserDataContext);
+  const { setUser } = useContext(UserDataContext);
 
   useEffect(() => {
     // Normalize token: can be stored as plain token or JSON with { token }
@@ -34,7 +34,7 @@ const UserProtectWrapper = ({ children }) => {
       } else if (typeof parsed === "string") {
         token = parsed;
       }
-    } catch (e) {
+    } catch {
       // raw wasn't JSON — assume it's the token string
       token = raw;
     }

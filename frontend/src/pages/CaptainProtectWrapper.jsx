@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { CaptainDataContext } from "../context/captaincontext";
+import { CaptainDataContext } from "../context/CaptainDataContext.js";
 import axios from "axios";
 
 const CaptainProtectWrapper = ({ children }) => {

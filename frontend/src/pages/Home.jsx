@@ -16,12 +16,12 @@ import WaitingForDriver from "../components/WaitingForDriver";
 import LiveMap from "../components/LiveMap";
 import RideCancelledCard from "../components/RideCancelledCard";
 
-import { SocketDataContext } from "../context/socketContext";
-import { UserDataContext } from "../context/usercontext";
+import { SocketDataContext } from "../context/SocketDataContext.js";
+import { UserDataContext } from "../context/UserDataContext.js";
 
 // Axios instance with base URL
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_URL || "http://localhost:4000",
+  baseURL: import.meta.env.VITE_URL || "/api",
   timeout: 10000,
 });
 
@@ -92,7 +92,7 @@ const Home = () => {
       try {
         await axios.get(`${import.meta.env.VITE_URL}/`, { timeout: 5000 });
         setServerOnline(true);
-      } catch (err) {
+      } catch {
         setServerOnline(false);
       }
     };
@@ -267,13 +267,13 @@ const Home = () => {
 
           setPickup({ address, lat, lng });
           setPanelOpen(true);
-        } catch (err) {
+        } catch {
           setPickup({ address: `Current Location (${lat.toFixed(4)}, ${lng.toFixed(4)})`, lat, lng });
         } finally {
           setGpsLoading(false);
         }
       },
-      (err) => {
+      () => {
         alert("GPS Error: Unable to fetch location");
         setGpsLoading(false);
       }

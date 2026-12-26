@@ -1,7 +1,6 @@
-import React, { createContext, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
-
-export const UserDataContext = createContext(null);
+import { UserDataContext } from "./UserDataContext.js";
 
 const UserContextProvider = ({ children }) => {
   const [user, setUser] = useState(null);

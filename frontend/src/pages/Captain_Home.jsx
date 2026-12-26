@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useContext } from "react";
+import React, { useState, useRef, useEffect, useContext, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useGSAP } from "@gsap/react";
@@ -16,8 +16,8 @@ import RidePopUp from "../components/RidePopUp";
 import ConfirmedRide from "../components/ConfirmedRide";
 import RideCancelledCard from "../components/RideCancelledCard";
 
-import { SocketDataContext } from "../context/socketContext.jsx";
-import { CaptainDataContext } from "../context/captaincontext.jsx";
+import { SocketDataContext } from "../context/SocketDataContext.js";
+import { CaptainDataContext } from "../context/CaptainDataContext.js";
 
 const Captain_Home = () => {
   const [activeTab, setActiveTab] = useState("home");
@@ -36,7 +36,7 @@ const Captain_Home = () => {
   const confirmRidePopUpPanelRef = useRef(null);
 
   const { socket, isConnected } = useContext(SocketDataContext);
-  const { captain, isLoading: isLoadingCaptain } = useContext(CaptainDataContext);
+  const { captain } = useContext(CaptainDataContext);
   const navigate = useNavigate();
 
   const showToast = (msg, type = "success") => {
@@ -45,7 +45,7 @@ const Captain_Home = () => {
   };
 
   /* ================= AUTH CHECK & DASHBOARD FETCH ================= */
-  const fetchDashboardData = async () => {
+  const fetchDashboardData = useCallback(async () => {
     const token = localStorage.getItem("captainToken");
     if (!token) {
       navigate("/captain-login");
@@ -80,11 +80,11 @@ const Captain_Home = () => {
     } finally {
       setIsLoadingDashboard(false);
     }
-  };
+  }, [navigate, timeframe]);
 
   useEffect(() => {
     fetchDashboardData();
-  }, [timeframe]);
+  }, [fetchDashboardData]);
 
   /* ================= TOGGLE ONLINE / OFFLINE ================= */
   const handleToggleOnline = async () => {
@@ -285,17 +285,13 @@ const Captain_Home = () => {
               
               {/* LIVE INTERACTIVE MAP */}
               <div className="lg:col-span-7 h-[380px] lg:h-[500px] w-full">
-                <LiveMap
-                  isOnline={isOnline}
-                  activeRide={dashboardData?.activeRide}
-                />
+                <LiveMap />
               </div>
 
               {/* CAPTAIN PROFILE & PERFORMANCE SUMMARY */}
               <div className="lg:col-span-5 space-y-6">
                 <CaptainDetails
                   dashboardData={dashboardData}
-                  isLoading={isLoadingDashboard}
                   isOnline={isOnline}
                 />
               </div>

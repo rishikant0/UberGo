@@ -1,7 +1,7 @@
 import React from "react";
 import { IndianRupee, Clock, Route, Car, TrendingUp, TrendingDown, Minus, Star, Award, ShieldCheck } from "lucide-react";
 
-const CaptainDetails = ({ dashboardData, isLoading, isOnline }) => {
+const CaptainDetails = ({ dashboardData, isOnline }) => {
   const captain = dashboardData?.captain;
   const today = dashboardData?.today || { earnings: 0, trips: 0, distance: 0, onlineHours: 0 };
   const yesterday = dashboardData?.yesterday || { earnings: 0, trendPercentage: null };

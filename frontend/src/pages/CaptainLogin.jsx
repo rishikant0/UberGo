@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { CaptainDataContext } from "../context/captaincontext";
+import { CaptainDataContext } from "../context/CaptainDataContext.js";
 import { Car, ArrowRight, ShieldCheck } from "lucide-react";
 
 const CaptainLogin = () => {

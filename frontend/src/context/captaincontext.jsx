@@ -1,7 +1,6 @@
-import React, { createContext, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
-
-export const CaptainDataContext = createContext(null);
+import { CaptainDataContext } from "./CaptainDataContext.js";
 
 const CaptainContextProvider = ({ children }) => {
   const [captain, setCaptain] = useState(null);

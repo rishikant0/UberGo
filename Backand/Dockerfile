@@ -1,12 +1,14 @@
 FROM node:20-alpine
 
+ENV NODE_ENV=production
 WORKDIR /app
 
-COPY package*.json ./
+COPY --chown=node:node package*.json ./
+RUN npm ci --omit=dev
 
-RUN npm install --omit=dev
+COPY --chown=node:node . .
 
-COPY . .
+USER node
 
 EXPOSE 4000
 

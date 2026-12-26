@@ -6,10 +6,12 @@ import RideModel from "./models/ride.model.js";
 
 let io;
 
-export const initializeSocket = (server) => {
+export const initializeSocket = (server, isAllowedOrigin = (origin) => !origin) => {
   io = new Server(server, {
     cors: {
-      origin: "*",
+      origin(origin, callback) {
+        callback(null, isAllowedOrigin(origin));
+      },
       methods: ["GET", "POST"],
     },
   });
