@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -7,30 +6,30 @@ pipeline {
     }
 
     options {
+        skipDefaultCheckout(true)
         timestamps()
         disableConcurrentBuilds()
     }
 
-    
-stage('Checkout') {
-    steps {
-        checkout([
-            $class: 'GitSCM',
-            branches: [[name: '*/main']],
-            userRemoteConfigs: [[
-                url: 'https://github.com/rishikant0/UberGo.git'
-            ]],
-            extensions: [
-                [$class: 'CloneOption',
-                 shallow: true,
-                 depth: 1,
-                 noTags: true,
-                 timeout: 20]
-            ]
-        ])
-    }
-}
-
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout([
+                    $class: 'GitSCM',
+                    branches: [[name: '*/main']],
+                    userRemoteConfigs: [[
+                        url: 'https://github.com/rishikant0/UberGo.git'
+                    ]],
+                    extensions: [
+                        [$class: 'CloneOption',
+                         shallow: true,
+                         depth: 1,
+                         noTags: true,
+                         timeout: 20]
+                    ]
+                ])
+            }
+        }
 
         stage('Frontend Dependencies') {
             steps {
@@ -74,4 +73,3 @@ stage('Checkout') {
         }
     }
 }
-
