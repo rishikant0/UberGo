@@ -39,3 +39,9 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+# Sensitive Kubernetes manifests; commit only non-secret templates.
+k8s/*secret*.yaml
+k8s/*secret*.yml
+*.pem
+*.key

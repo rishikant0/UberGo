@@ -876,7 +876,7 @@ Payment
 **DevOps & Software Engineer**
 
 - GitHub: [@rishikant0](https://github.com/rishikant0)
-- LinkedIn: Add your LinkedIn profile
+- LinkedIn: [Add your LinkedIn profile](https://www.linkedin.com/in/rishikantkr/)
 - Email: `kumarrishikant660@gmail.com`
 
 ---
