@@ -27,6 +27,10 @@ resource "aws_instance" "ubergo_ec2" {
   key_name                    = var.key_name
   associate_public_ip_address = true
 
+  metadata_options {
+    http_tokens = "required"
+  }
+
   root_block_device {
     volume_size = 8
     volume_type = "gp3"

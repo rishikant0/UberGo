@@ -63,7 +63,46 @@ pipeline {
             }
         }
 
-                stage('SonarQube Analysis') {
+        stage('Trivy Security Scan') {
+            steps {
+                sh '''
+                    set -eu
+
+                    version="0.77.0"
+                    archive="trivy_${version}_Linux-64bit.tar.gz"
+                    checksums="trivy_${version}_checksums.txt"
+                    release_url="https://github.com/aquasecurity/trivy/releases/download/v${version}"
+                    trivy_dir="${WORKSPACE}/.trivy-${version}"
+
+                    mkdir -p "${trivy_dir}"
+                    cd "${trivy_dir}"
+                    curl --fail --silent --show-error --location "${release_url}/${archive}" --output "${archive}"
+                    curl --fail --silent --show-error --location "${release_url}/${checksums}" --output "${checksums}"
+
+                    awk -v file="${archive}" '$2 == file { print; found = 1 } END { if (!found) exit 1 }' "${checksums}" > "${archive}.sha256"
+                    sha256sum --check "${archive}.sha256"
+                    tar -xzf "${archive}" trivy
+
+                    ./trivy --version
+                    cd "${WORKSPACE}"
+                    "${trivy_dir}/trivy" fs \
+                        --scanners vuln,misconfig,secret \
+                        --timeout 20m \
+                        --exit-code 0 \
+                        --skip-dirs .git \
+                        --skip-dirs Backand/node_modules \
+                        --skip-dirs frontend/node_modules \
+                        --skip-dirs frontend/dist \
+                        --skip-dirs .trivy-${version} \
+                        --skip-files .env \
+                        --skip-files Backand/.env \
+                        --skip-files frontend/.env \
+                        .
+                '''
+            }
+        }
+
+        stage('SonarQube Analysis') {
             steps {
                 script {
                     def scannerHome = tool 'SonarScanner'

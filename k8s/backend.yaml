@@ -1,7 +1,15 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ubargo
+  labels:
+    app.kubernetes.io/name: ubargo
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ubargo-backend
+  namespace: ubargo
   labels:
     app: ubargo-backend
 spec:
@@ -14,14 +22,34 @@ spec:
       labels:
         app: ubargo-backend
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: backend
-          image: REPLACE_WITH_ECR_BACKEND_IMAGE
+          # Replace with an immutable ECR image URI and version or digest. Do not use latest.
+          image: REPLACE_WITH_ECR_BACKEND_IMAGE:VERSION
           ports:
             - containerPort: 4000
           envFrom:
             - secretRef:
                 name: ubargo-backend-secret
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 4000
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           resources:
             requests:
               cpu: "100m"
@@ -35,6 +63,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: ubargo-backend
+  namespace: ubargo
 spec:
   selector:
     app: ubargo-backend

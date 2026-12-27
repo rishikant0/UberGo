@@ -32,9 +32,9 @@ services:
         VITE_SOCKET_URL: ${VITE_SOCKET_URL:-}
     image: rishikantkumar/ubergo-frontend:${IMAGE_TAG:-local}
     ports:
-      - "${FRONTEND_PORT:-8080}:80"
+      - "${FRONTEND_PORT:-8080}:8080"
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
       interval: 30s
       timeout: 5s
       start_period: 5s

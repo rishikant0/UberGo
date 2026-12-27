@@ -13,7 +13,7 @@ resource "aws_subnet" "public_subnet" {
   vpc_id                  = aws_vpc.ubergo_vpc.id
   cidr_block              = var.public_subnet_cidr
   availability_zone       = "${var.aws_region}a"
-  map_public_ip_on_launch = true
+  map_public_ip_on_launch = false
 
   tags = {
     Name    = "${var.project_name}-public-subnet"
