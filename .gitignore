@@ -45,3 +45,6 @@ k8s/*secret*.yaml
 k8s/*secret*.yml
 *.pem
 *.key
+
+# Local Jenkins backup (contains credentials)
+/jenkins_home_backup.tar.gz
