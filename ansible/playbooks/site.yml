@@ -1,0 +1,29 @@
+---
+- name: UberGo Ansible Local Setup
+  hosts: local
+  gather_facts: true
+  become: true
+
+  tasks:
+    - name: Display welcome message
+      ansible.builtin.debug:
+        msg: "UberGo Ansible automation is working!"
+
+    - name: Display operating system
+      ansible.builtin.debug:
+        msg: "Operating System: {{ ansible_facts['distribution'] }}"
+
+    - name: Install Git on Alpine Linux
+      community.general.apk:
+        name: git
+        state: present
+        update_cache: true
+
+    - name: Verify Git installation
+      ansible.builtin.command: git --version
+      register: git_version
+      changed_when: false
+
+    - name: Display Git version
+      ansible.builtin.debug:
+        msg: "{{ git_version.stdout }}"
