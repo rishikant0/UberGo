@@ -48,3 +48,5 @@ k8s/*secret*.yml
 
 # Local Jenkins backup (contains credentials)
 /jenkins_home_backup.tar.gz
+
+/ansible/keys/

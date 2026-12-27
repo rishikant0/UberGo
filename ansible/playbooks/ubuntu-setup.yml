@@ -1,0 +1,40 @@
+---
+- name: Configure UberGo Ubuntu Server
+  hosts: ubuntu
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Display server information
+      ansible.builtin.debug:
+        msg: "Configuring {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}"
+
+    - name: Update APT package cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install required DevOps utilities
+      ansible.builtin.apt:
+        name:
+          - git
+          - curl
+          - ca-certificates
+          - unzip
+        state: present
+
+    - name: Verify Git installation
+      ansible.builtin.command: git --version
+      register: git_version
+      changed_when: false
+
+    - name: Verify cURL installation
+      ansible.builtin.command: curl --version
+      register: curl_version
+      changed_when: false
+
+    - name: Display installation results
+      ansible.builtin.debug:
+        msg:
+          - "{{ git_version.stdout }}"
+          - "{{ curl_version.stdout_lines[0] }}"
